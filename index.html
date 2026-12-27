@@ -9,827 +9,31 @@
     href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎉</text></svg>">
 
   <link
-    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Be+Vietnam+Pro:wght@300;400;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Nunito:wght@600;700;800;900&display=swap"
     rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
-  <style>
-    :root {
-      --dark-pink: #d63384;
-      --glass: rgba(255, 255, 255, 0.65);
-    }
-
-    body,
-    html {
-      margin: 0;
-      padding: 0;
-      font-family: 'Be Vietnam Pro', sans-serif;
-      background: url('images/background.jpg') no-repeat center center fixed;
-      background-size: cover;
-      height: 100vh;
-      width: 100vw;
-      overflow: hidden;
-      color: #3d2b1f;
-    }
-
-    /* Nền dự phòng */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background: linear-gradient(135deg, #ffe0ec, #ffd6f0, #f9a8d4);
-      z-index: -1;
-    }
-
-    /* Cánh hoa hồng */
-    .petal {
-      position: fixed;
-      top: -10vh;
-      width: 14px;
-      height: 18px;
-      background: radial-gradient(circle at 30% 30%, #ff6b81, #d63384);
-      border-radius: 60% 60% 60% 0;
-      opacity: .85;
-      pointer-events: none;
-      animation: fall linear infinite;
-    }
-
-    @keyframes fall {
-      0% {
-        transform: translateY(-10vh) rotate(0deg);
-      }
-
-      100% {
-        transform: translateY(110vh) rotate(360deg);
-      }
-    }
-
-    /* Mở đầu */
-    #intro-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(45deg, #ff85a2, #d63384);
-      z-index: 9999;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      transition: opacity 1.5s ease;
-    }
-
-    /* Các trang */
-    .page {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      opacity: 0;
-      transform: translateY(25px) scale(.97);
-      transition: opacity .7s ease, transform .7s ease;
-      pointer-events: none;
-      padding: 20px;
-      box-sizing: border-box;
-      overflow-y: auto;
-    }
-
-    .page.active {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      pointer-events: all;
-    }
-
-    /* Khung kính */
-    .glass-card {
-      background: var(--glass);
-      backdrop-filter: blur(15px);
-      border-radius: 30px;
-      padding: 30px;
-      border: 1px solid rgba(255, 255, 255, .5);
-      width: 90%;
-      max-width: 650px;
-      max-height: 75vh;
-      overflow-y: auto;
-      transition: .4s;
-    }
-
-    .glass-card:hover {
-      box-shadow: 0 25px 70px rgba(0, 0, 0, .25);
-    }
-
-    /* Ảnh đại diện */
-    .profile-frame {
-      width: 240px;
-      height: 240px;
-      border-radius: 50%;
-      border: 6px solid white;
-      margin-bottom: 20px;
-      overflow: hidden;
-      box-shadow: 0 0 40px rgba(214, 51, 132, .7);
-      transition: .5s;
-      cursor: pointer;
-    }
-
-    .profile-frame:hover {
-      box-shadow: 0 0 70px rgba(214, 51, 132, 1);
-      transform: scale(1.05);
-    }
-
-    .profile-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    h1 {
-      font-family: 'Dancing Script';
-      font-size: 3.5rem;
-      margin: 10px 0;
-    }
-
-    /* Điều hướng */
-    nav {
-      position: fixed;
-      bottom: 30px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      gap: 22px;
-      z-index: 1000;
-    }
-
-    nav a {
-      background: rgba(255, 255, 255, .9);
-      padding: 12px 24px;
-      border-radius: 40px;
-      color: var(--dark-pink);
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, .2);
-      transition: .3s;
-      backdrop-filter: blur(6px);
-    }
-
-    nav a:hover {
-      transform: translateY(-3px) scale(1.07);
-      box-shadow: 0 15px 35px rgba(214, 51, 132, .35);
-    }
-
-    nav a:active {
-      transform: scale(.9);
-    }
-
-    /* Thẻ lời chúc */
-    .memory-wrap {
-      display: flex;
-      gap: 30px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-top: 20px;
-    }
-
-    .memory-card {
-      background: white;
-      padding: 12px;
-      border-radius: 8px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, .15);
-      width: 180px;
-      cursor: pointer;
-      transition: .35s;
-      transform: rotate(-2deg);
-    }
-
-    .memory-card:nth-child(2n) {
-      transform: rotate(2deg);
-    }
-
-    .memory-card img {
-      width: 100%;
-      height: 200px;
-      object-fit: cover;
-      border-radius: 6px;
-    }
-
-    .memory-card p {
-      font-family: 'Dancing Script';
-      margin-top: 10px;
-      font-size: 1.2rem;
-    }
-
-    .memory-card:hover {
-      transform: scale(1.05) rotate(0deg);
-      box-shadow: 0 30px 60px rgba(214, 51, 132, .35);
-    }
-
-    /* Ánh sao */
-    .sparkle {
-      position: fixed;
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: white;
-      opacity: .6;
-      animation: twinkle 3s infinite;
-      pointer-events: none;
-    }
-
-    @keyframes twinkle {
-
-      0%,
-      100% {
-        opacity: .3;
-        transform: scale(1);
-      }
-
-      50% {
-        opacity: 1;
-        transform: scale(1.4);
-      }
-    }
-
-    #secret-final {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0, 0, 0, 0.85);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      font-family: 'Dancing Script';
-      font-size: 3rem;
-      color: white;
-      opacity: 0;
-      pointer-events: none;
-      transition: 1s;
-      z-index: 6000;
-      padding: 30px;
-      box-sizing: border-box;
-    }
-
-    #secret-final.show {
-      opacity: 1;
-      pointer-events: all
-    }
-
-    /* Nút nhạc */
-    #song-btn {
-      position: fixed;
-      bottom: 100px;
-      left: 25px;
-      width: 58px;
-      height: 58px;
-      background: linear-gradient(135deg, #ff85a2, #d63384);
-      border-radius: 50%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      font-size: 1.6rem;
-      cursor: pointer;
-      z-index: 2000;
-      box-shadow: 0 8px 25px rgba(214, 51, 132, .5);
-      animation: songPulse 2s infinite;
-      border: none;
-      transition: .3s;
-    }
-
-    #song-btn:hover {
-      transform: scale(1.12);
-    }
-
-    @keyframes songPulse {
-
-      0%,
-      100% {
-        box-shadow: 0 8px 25px rgba(214, 51, 132, .5);
-      }
-
-      50% {
-        box-shadow: 0 8px 40px rgba(214, 51, 132, .9), 0 0 0 10px rgba(214, 51, 132, .1);
-      }
-    }
-
-    /* Bảng phát nhạc */
-    #song-panel {
-      position: fixed;
-      bottom: 170px;
-      left: 20px;
-      width: 260px;
-      background: rgba(255, 255, 255, 0.15);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, .4);
-      border-radius: 24px;
-      padding: 18px 20px;
-      z-index: 1999;
-      box-shadow: 0 20px 60px rgba(214, 51, 132, .25);
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(15px) scale(.95);
-      transition: opacity .4s ease, transform .4s ease;
-    }
-
-    #song-panel.open {
-      opacity: 1;
-      pointer-events: all;
-      transform: translateY(0) scale(1);
-    }
-
-    #song-title {
-      font-family: 'Dancing Script';
-      font-size: 1.4rem;
-      color: white;
-      text-align: center;
-      margin-bottom: 4px;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, .2);
-    }
-
-    #song-sub {
-      font-family: 'Be Vietnam Pro';
-      font-size: 0.7rem;
-      color: rgba(255, 255, 255, .7);
-      text-align: center;
-      margin-bottom: 14px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    #visualizer {
-      display: flex;
-      gap: 5px;
-      align-items: flex-end;
-      justify-content: center;
-      height: 50px;
-    }
-
-    .v-bar {
-      width: 8px;
-      border-radius: 4px 4px 0 0;
-      background: linear-gradient(to top, #d63384, #ff85a2);
-      animation: vBounce 0.6s ease-in-out infinite alternate;
-      box-shadow: 0 0 8px rgba(214, 51, 132, .6);
-    }
-
-    @keyframes vBounce {
-      from {
-        transform: scaleY(0.2);
-      }
-
-      to {
-        transform: scaleY(1);
-      }
-    }
-
-    #song-toggle {
-      display: block;
-      width: 100%;
-      margin-top: 14px;
-      background: linear-gradient(135deg, #ff85a2, #d63384);
-      color: white;
-      border: none;
-      border-radius: 50px;
-      padding: 9px 0;
-      font-family: 'Be Vietnam Pro';
-      font-weight: 600;
-      font-size: 0.85rem;
-      cursor: pointer;
-      transition: .3s;
-    }
-
-    #song-toggle:hover {
-      transform: scale(1.04);
-    }
-
-    /* Bộ đếm */
-    .cd-box {
-      background: rgba(255, 255, 255, 0.25);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.5);
-      border-radius: 20px;
-      padding: 16px 22px;
-      min-width: 75px;
-      text-align: center;
-      box-shadow: 0 8px 32px rgba(214, 51, 132, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.6);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .cd-box:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 16px 40px rgba(214, 51, 132, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.6);
-    }
-
-    .cd-box span {
-      display: block;
-      font-family: 'Be Vietnam Pro', sans-serif;
-      font-weight: 800;
-      font-size: 2.2rem;
-      line-height: 1;
-      color: var(--dark-pink);
-      text-shadow: 0 0 20px rgba(214, 51, 132, 0.4);
-    }
-
-    .cd-box label {
-      font-family: 'Be Vietnam Pro';
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: #c2185b;
-      opacity: 0.85;
-      margin-top: 4px;
-      display: block;
-    }
-
-    /* Máy tính bảng */
-    @media (min-width: 768px) and (max-width: 1024px) {
-      h1 {
-        font-size: 4rem;
-      }
-
-      .glass-card {
-        max-width: 85%;
-        max-height: 70vh;
-        padding: 35px;
-      }
-
-      .profile-frame {
-        width: 200px;
-        height: 200px;
-      }
-
-      .memory-wrap {
-        gap: 20px;
-      }
-
-      .memory-card {
-        width: 160px;
-      }
-
-      .memory-card img {
-        height: 175px;
-      }
-
-      nav {
-        gap: 28px;
-        bottom: 28px;
-      }
-
-      nav a {
-        padding: 14px 30px;
-        font-size: 1rem;
-      }
-
-      #song-btn {
-        width: 64px;
-        height: 64px;
-        font-size: 1.8rem;
-        bottom: 110px;
-        left: 30px;
-      }
-
-      #song-panel {
-        width: 280px;
-        bottom: 185px;
-        left: 28px;
-      }
-
-      .cd-box {
-        min-width: 80px;
-        padding: 16px 24px;
-      }
-
-      .cd-box span {
-        font-size: 2.4rem;
-      }
-
-      #prescreen-question {
-        font-size: 3rem;
-      }
-
-      #btn-yes,
-      #btn-no {
-        font-size: 1.3rem;
-        padding: 16px 50px;
-      }
-    }
-
-    /* Máy tính xách tay */
-    @media (min-width: 1025px) {
-      h1 {
-        font-size: 4.5rem;
-      }
-
-      .glass-card {
-        max-width: 750px;
-        max-height: 72vh;
-        padding: 40px 45px;
-      }
-
-      .profile-frame {
-        width: 260px;
-        height: 260px;
-      }
-
-      .memory-wrap {
-        gap: 28px;
-      }
-
-      .memory-card {
-        width: 190px;
-      }
-
-      .memory-card img {
-        height: 210px;
-      }
-
-      .memory-card p {
-        font-size: 1.1rem;
-      }
-
-      nav {
-        gap: 30px;
-        bottom: 35px;
-      }
-
-      nav a {
-        padding: 14px 32px;
-        font-size: 1rem;
-      }
-
-      #song-btn {
-        width: 65px;
-        height: 65px;
-        font-size: 1.9rem;
-        bottom: 110px;
-        left: 35px;
-      }
-
-      #song-panel {
-        width: 290px;
-        bottom: 188px;
-        left: 32px;
-      }
-
-      #song-title {
-        font-size: 1.6rem;
-      }
-
-      .cd-box {
-        min-width: 88px;
-        padding: 18px 26px;
-      }
-
-      .cd-box span {
-        font-size: 2.6rem;
-      }
-
-      .cd-box label {
-        font-size: 0.78rem;
-      }
-
-      #prescreen-question {
-        font-size: 3.2rem;
-        max-width: 700px;
-      }
-
-      #btn-yes,
-      #btn-no {
-        font-size: 1.4rem;
-        padding: 17px 55px;
-      }
-
-      #countdown-wrap {
-        gap: 20px;
-      }
-
-      #typewriter-area {
-        font-size: 1.15rem;
-        line-height: 2;
-      }
-
-      #secret-final {
-        font-size: 3.5rem;
-      }
-    }
-
-    /* Màn hình lớn */
-    @media (min-width: 1400px) {
-      .glass-card {
-        max-width: 860px;
-        padding: 45px 55px;
-      }
-
-      .memory-card {
-        width: 200px;
-      }
-
-      .memory-card img {
-        height: 220px;
-      }
-
-      h1 {
-        font-size: 5rem;
-      }
-
-      .cd-box span {
-        font-size: 2.8rem;
-      }
-
-      .cd-box {
-        min-width: 95px;
-      }
-    }
-
-    /* Màn hình mở quà */
-    #prescreen {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(135deg, #ff85a2, #d63384, #c2185b);
-      z-index: 99999;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 20px;
-      box-sizing: border-box;
-      transition: opacity 0.8s ease;
-    }
-
-    #prescreen-question {
-      font-family: 'Be Vietnam Pro', sans-serif;
-      font-weight: 800;
-      font-size: 2.8rem;
-      color: white;
-      margin-bottom: 40px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, .2);
-      line-height: 1.3;
-      max-width: 600px;
-    }
-
-    #prescreen-btns {
-      display: flex;
-      gap: 30px;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    #btn-yes {
-      background: white;
-      color: var(--dark-pink);
-      font-family: 'Be Vietnam Pro';
-      font-weight: 700;
-      font-size: 1.2rem;
-      padding: 14px 40px;
-      border: none;
-      border-radius: 50px;
-      cursor: pointer;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
-      transition: transform 0.4s ease, font-size 0.4s ease, padding 0.4s ease;
-    }
-
-    #btn-yes:hover {
-      transform: scale(1.08);
-    }
-
-    #btn-no {
-      background: transparent;
-      color: white;
-      font-family: 'Be Vietnam Pro';
-      font-weight: 600;
-      font-size: 1.2rem;
-      padding: 14px 40px;
-      border: 3px solid white;
-      border-radius: 50px;
-      cursor: pointer;
-      transition: .3s;
-    }
-
-    #btn-no:hover {
-      background: rgba(255, 255, 255, .15);
-    }
-
-    .memory-card span {
-      font-size: 3rem
-    }
-
-    .memory-card:has(img[hidden]) {
-      cursor: default
-    }
-
-    #secret-final {
-      flex-direction: column;
-      gap: 24px;
-      font-size: clamp(1.8rem, 6vw, 3.5rem)
-    }
-
-    #intro-overlay {
-      text-align: center
-    }
-
-    nav a {
-      white-space: nowrap
-    }
-
-    @media(max-width:767px) {
-      nav {
-        gap: 6px;
-        bottom: 16px
-      }
-
-      nav a {
-        padding: 11px 3vw;
-        font-size: clamp(13px, 3.6vw, 16px)
-      }
-
-      #prescreen-question {
-        font-size: clamp(1.6rem, 7vw, 2.6rem)
-      }
-
-      #btn-yes {
-        font-size: 1.2rem !important;
-        padding: 14px 30px !important
-      }
-
-      #btn-no {
-        padding: 12px 24px
-      }
-
-      .glass-card {
-        box-sizing: border-box;
-        width: 100%;
-        padding: 20px;
-        max-height: calc(100dvh - 160px)
-      }
-
-      #memories .glass-card {
-        padding-inline: 12px;
-      }
-
-      .memory-wrap {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 16px 12px;
-      }
-
-      .memory-card {
-        width: auto;
-        padding: 8px;
-      }
-
-      .memory-card img {
-        height: auto;
-        aspect-ratio: 9 / 10;
-      }
-
-      .memory-card p {
-        margin: 8px 0 4px;
-        font-size: clamp(1rem, 4.5vw, 1.2rem);
-        overflow-wrap: anywhere;
-      }
-
-      #countdown {
-        grid-column: 1 / -1;
-      }
-
-      #song-btn {
-        bottom: 74px;
-        left: 10px
-      }
-
-      h1 {
-        font-size: 2.7rem
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="birthday.css">
 </head>
 
 <body>
 
   <!-- Màn hình mở quà -->
   <div id="prescreen">
-    <div id="prescreen-question"></div>
-    <div id="prescreen-btns">
-      <button id="btn-yes" onclick="handleYes()">Có 💖</button>
-      <button id="btn-no" onclick="handleNo()">Chưa</button>
-    </div>
+    <div class="flowers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <section class="invite">
+      <img class="gift" src="images/gift.svg" alt="">
+      <div id="prescreen-question" aria-live="polite"></div>
+      <div id="prescreen-btns">
+        <button id="btn-yes" onclick="handleYes()">Có 💖</button>
+        <button id="btn-no" onclick="handleNo()">Chưa</button>
+      </div>
+      <div class="steps" aria-hidden="true"></div>
+    </section>
   </div>
 
   <div id="intro-overlay">
-    <h1 style="color:white;font-family:'Dancing Script';font-size:3.5rem;">Quà của cậu đây! 🎉</h1>
+    <h1>Quà của cậu đây! 🎉</h1>
   </div>
 
   <div id="secret-final" onclick="closeSecret()"></div>
@@ -848,14 +52,14 @@
         onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22><circle cx=%22100%22 cy=%22100%22 r=%22100%22 fill=%22%23ffb6c1%22/><text x=%2250%25%22 y=%2255%25%22 font-size=%2280%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22>🎂</text></svg>'">
     </div>
     <h1>Chúc mừng sinh nhật Thanh Hoa!</h1>
-    <p style="font-size:1.4rem;font-weight:600;color:var(--dark-pink);">Chúc cậu có một tuổi mới thật rực rỡ theo cách
+    <p>Chúc cậu có một tuổi mới thật rực rỡ theo cách
       của riêng mình! 🌻</p>
   </div>
 
   <!-- Lời chúc -->
   <div id="memories" class="page">
     <div class="glass-card">
-      <h2 style="font-family:'Dancing Script';font-size:3rem;">6 điều tớ chúc cậu ✨</h2>
+      <h2>6 điều tớ chúc cậu ✨</h2>
       <div class="memory-wrap">
 
         <!-- Có thể thêm ảnh images/memory1.jpg đến images/memory6.jpg cho từng lời chúc. -->
@@ -917,8 +121,8 @@
   <!-- Thư sinh nhật -->
   <div id="letter" class="page">
     <div class="glass-card" id="letter-card">
-      <h2 style="font-family:'Dancing Script';font-size:3rem;">Gửi Thanh Hoa 💌</h2>
-      <div id="typewriter-area" style="text-align:left;line-height:1.9;font-size:1.1rem;"></div>
+      <h2>Gửi Thanh Hoa 💌</h2>
+      <div id="typewriter-area"></div>
     </div>
   </div>
 
@@ -943,9 +147,9 @@
   </div>
 
   <nav>
-    <a onclick="showPage('home')">Trang chủ</a>
-    <a onclick="showPage('memories')">Chúc cậu nè</a>
-    <a onclick="showPage('letter')">Đọc thư nè</a>
+    <button aria-current="page" onclick="showPage('home')">Trang chủ</button>
+    <button onclick="showPage('memories')">Chúc cậu nè</button>
+    <button onclick="showPage('letter')">Đọc thư nè</button>
   </nav>
 
   <script>
@@ -981,22 +185,19 @@
     document.getElementById('prescreen-question').textContent = questions[0];
 
     let yesCount = 0;
-    let yesBaseSize = 1.2;
+    const steps = questions.map(() => document.querySelector('.steps').appendChild(document.createElement('i')));
+    steps[0].classList.add('current');
 
     function handleYes() {
       yesCount++;
       if (yesCount < questions.length) {
         const qIndex = Math.min(yesCount, questions.length - 1);
         document.getElementById('prescreen-question').textContent = questions[qIndex];
-        let newSize = yesBaseSize + (yesCount * 0.4);
-        let newPad = 14 + (yesCount * 6);
-        const btnYes = document.getElementById('btn-yes');
-        btnYes.style.fontSize = newSize + 'rem';
-        btnYes.style.padding = newPad + 'px ' + (40 + yesCount * 10) + 'px';
+        steps[yesCount - 1].classList.remove('current');
+        steps[yesCount].classList.add('current');
+        document.getElementById('btn-yes').style.setProperty('--growth', 1 + yesCount * .03);
       } else {
-        const btnYes = document.getElementById('btn-yes');
-        btnYes.style.fontSize = yesBaseSize + 'rem';
-        btnYes.style.padding = '14px 40px';
+        document.getElementById('btn-yes').disabled = true;
         const ps = document.getElementById('prescreen');
         ps.style.opacity = '0';
         setTimeout(() => { ps.style.display = 'none'; startWebsite(); }, 800);
@@ -1024,6 +225,7 @@
         s.className = 'sparkle';
         s.style.left = Math.random() * 100 + 'vw';
         s.style.top = Math.random() * 100 + 'vh';
+        s.style.animationDelay = -Math.random() * 4 + 's';
         sparkleBox.appendChild(s);
       }
       setTimeout(() => {
@@ -1042,11 +244,14 @@
 
     /* Chuyển trang */
     function showPage(id) {
-      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-      setTimeout(() => {
-        document.getElementById(id).classList.add('active');
-        if (id === 'letter') startTyping();
-      }, 100);
+      document.querySelectorAll('.page').forEach((page, index) => {
+        const active = page.id === id;
+        page.classList.toggle('active', active);
+        const tab = document.querySelectorAll('nav button')[index];
+        if (active) tab.setAttribute('aria-current', 'page');
+        else tab.removeAttribute('aria-current');
+      });
+      if (id === 'letter') startTyping();
     }
 
     function heartBurst(e) {
@@ -1160,7 +365,8 @@
           hint.textContent = 'Chạm vào thư để đọc thêm một lời nhắn nhé 💌';
           hint.style.textAlign = 'center';
           t.appendChild(hint);
-          hint.scrollIntoView({ block: 'nearest' });
+          const letter = document.getElementById('letter');
+          letter.scrollTop = letter.scrollHeight;
           document.getElementById("letter-card").onclick = () => {
             document.getElementById("secret-final").classList.add("show");
             window.confetti?.({ particleCount: 300, spread: 160 });
@@ -1171,7 +377,7 @@
         if (i < part.t.length) {
           spans[partIndex].innerHTML += part.t.charAt(i) === '\n' ? '<br>' : part.t.charAt(i);
           i++;
-          const card = document.getElementById('letter-card');
+          const card = document.getElementById('letter');
           card.scrollTop = card.scrollHeight;
           setTimeout(type, 35);
         } else {
