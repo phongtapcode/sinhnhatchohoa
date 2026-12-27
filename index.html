@@ -118,6 +118,14 @@
     </div>
   </div>
 
+  <section id="bouquet" class="page" aria-labelledby="bouquet-title">
+    <h2 id="bouquet-title">Bó hoa tặng cậu</h2>
+    <button class="bouquet-art" type="button" aria-label="Chạm để tung cánh hoa">
+      <img src="images/bouquet.webp" alt="Bó mẫu đơn, hoa hồng và cúc trắng thắt nơ lụa hồng" width="1274" height="1235"
+        draggable="false">
+    </button>
+  </section>
+
   <!-- Thư sinh nhật -->
   <div id="letter" class="page">
     <div class="glass-card" id="letter-card">
@@ -149,6 +157,7 @@
   <nav>
     <button aria-current="page" onclick="showPage('home')">Trang chủ</button>
     <button onclick="showPage('memories')">Chúc cậu nè</button>
+    <button onclick="showPage('bouquet')">Bó hoa tặng cậu</button>
     <button onclick="showPage('letter')">Đọc thư nè</button>
   </nav>
 
@@ -159,7 +168,7 @@
     // Nội dung thư. Đặt center thành true nếu muốn căn giữa đoạn văn.
     const textParts = [
       {
-        t: `Hong giỏi viết thư lắm, nhưng sinh nhật cậu thì cũng phải có đôi lời chứ nhỉ.\n\n`,
+        t: `Hong giỏi viết thư lắm, nhưng sinh nhật bạn mik thì cũng phải có đôi lời chứ nhỉ =))\n\n`,
         center: false
       },
       {
@@ -167,7 +176,7 @@
         center: false
       },
       {
-        t: `Tuổi mới chúc Hoa luôn vui vẻ, xinh đẹp, khỏe mạnh và kiếm được thật nhiều tiền. Làm gì cũng thuận lợi, muốn gì được nấy, đi đâu cũng có ảnh đẹp.\n\nMong cậu có thêm nhiều trải nghiệm mới, gặp được những người tốt và làm được những điều mình thích.\n\nCũng rất vui vì đợt này được hiểu thêm bạn mình. Hy vọng món quà nhỏ này sẽ khiến sinh nhật năm nay của cậu thú vị hơn một chút. 🌷`,
+        t: `Tuổi mới chúc Hoa luôn vui vẻ, xinh đẹp, khỏe mạnh và kiếm được thật nhiều tiền. Làm gì cũng thuận lợi, muốn gì được nấy, đi đâu cũng có ảnh đẹp.\nMong cậu có thêm nhiều trải nghiệm mới, gặp được những người tốt và làm được những điều mình thích.\nCũng rất vui vì đợt này được hiểu thêm bạn mình. Hy vọng món quà nhỏ này sẽ khiến sinh nhật năm nay của em thú vị hơn một chút. 🌷`,
         center: false
       }
     ];
@@ -179,7 +188,7 @@
       'Tớ có món quà nhỏ cho cậu. Cậu muốn mở ngay không? 🎁',
       'Cậu đã sẵn sàng chưa? 👀',
       'Bật âm thanh lên để cảm nhận trọn vẹn nhé! 🎶',
-      'Hong biết cậu có thích không, nhưng tớ đã dành chút thời gian để làm đó keke. ✨',
+      'Hong biết cậu có thích không, nhưng bạn đã dành chút thời gian để làm đó keke. ✨',
       'Rùi, nhân vật chính hôm nay mở quà thôi nào! 💝'
     ];
     document.getElementById('prescreen-question').textContent = questions[0];
@@ -253,6 +262,24 @@
       });
       if (id === 'letter') startTyping();
     }
+
+    const bouquet = document.querySelector('.bouquet-art');
+    bouquet.addEventListener('click', () => {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const radius = bouquet.clientWidth * .65;
+      for (let i = 0;i < 26;i++) {
+        const petal = document.createElement('i');
+        const angle = i * Math.PI * 2 / 26;
+        const x = Math.cos(angle) * radius * (.65 + Math.random() * .55);
+        const y = Math.sin(angle) * radius * .65;
+        bouquet.append(petal);
+        petal.animate([
+          { transform: 'scale(0)', opacity: 0 },
+          { transform: `translate(${x}px, ${y}px) rotate(190deg)`, opacity: 1, offset: .45 },
+          { transform: `translate(${x * 1.22}px, ${y + radius * .78}px) rotate(450deg)`, opacity: 0 }
+        ], { duration: 1400 + Math.random() * 700, easing: 'ease-out' }).onfinish = () => petal.remove();
+      }
+    });
 
     function heartBurst(e) {
       window.confetti?.({

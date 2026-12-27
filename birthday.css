@@ -182,7 +182,7 @@ nav {
   left: 50%;
   bottom: max(20px,env(safe-area-inset-bottom));
   transform: translateX(-50%);
-  width: min(94%,460px);
+  width: min(96%,630px);
   padding: 6px;
   gap: 2px;
 }
@@ -193,8 +193,84 @@ nav button {
   flex: 1;
   font-size: clamp(.78rem,3.6vw,1rem);
 }
+nav button:nth-child(3) { flex: 1.36 }
+@media (max-width: 530px) {
+  nav { border-radius: 26px }
+  nav button {
+    padding: 5px 4px;
+    min-height: 48px;
+    font-size: clamp(.76rem,3.5vw,.9rem);
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+}
 nav button:not([aria-current]):hover { background: #ffe6ea }
 nav [aria-current] { color: white; background: var(--dark-pink) }
+/* Bó hoa */
+#bouquet {
+  padding: 60px 10px 96px;
+  overflow: clip;
+  background:
+    radial-gradient(ellipse at 50% 45%, #fffef6 10%, #fff6ebd9 44%, transparent 82%),
+    linear-gradient(145deg, #ffccd9, #ffe7df 52%, #f9bacc);
+}
+#bouquet-title {
+  margin-bottom: clamp(16px,3dvh,36px);
+  font-size: clamp(2.3rem,min(10vw,8dvh),5rem);
+  text-shadow: 0 3px white, 0 6px 15px #cb436b33;
+}
+.bouquet-art {
+  position: relative;
+  background: transparent;
+  flex: none;
+  padding: 0;
+  width: min(96%, 66dvh, calc(92dvh - 178px), 780px);
+  border-radius: 50%;
+}
+.bouquet-art::before,.bouquet-art::after {
+  content: '';
+  position: absolute;
+  inset: -1% -5% 5%;
+  border-radius: 50%;
+  border: 1px solid #dfab6077;
+  transform: rotate(-24deg);
+  box-shadow: 0 0 22px #fff9dc;
+}
+.bouquet-art::after {
+  transform: rotate(28deg);
+  border: 3px dotted #eac391aa;
+}
+.bouquet-art img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 15px 15px #a2395838);
+}
+#bouquet.active img { animation: reveal-flowers .8s ease-out, float 6s .8s ease-in-out infinite }
+@keyframes reveal-flowers {
+  from { opacity: 0; transform: translateY(32px) scale(.85) }
+}
+.bouquet-art i {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  top: 35%;
+  left: 50%;
+  width: clamp(12px,2vw,22px);
+  aspect-ratio: .72;
+  border-radius: 75% 10% 65% 45%;
+  background: linear-gradient(130deg,#ffe2dd,#f56b92 65%,#ba3754);
+  opacity: 0;
+}
+.bouquet-art i:nth-child(3n) { background: linear-gradient(125deg,white,#ffbbc9) }
+body:has(#bouquet.active) :is(.sparkle,.petal) { z-index: 1 }
+@media (max-height: 545px) {
+  #bouquet { padding: 14px 10px 86px; overflow-y: auto }
+  #bouquet-title { font-size: 1.8rem; margin-bottom: 8px }
+  .bouquet-art { width: min(86%,calc(100dvh - 150px)) }
+}
 #memories { background: var(--gingham) }
 #memories .glass-card { width: min(100%,1000px) }
 .memory-wrap {
