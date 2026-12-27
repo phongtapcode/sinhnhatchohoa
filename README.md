@@ -1,101 +1,35 @@
-# 🎂 Birthday Surprise Website
+# 🎂 Món quà sinh nhật
 
-A romantic interactive birthday website built with HTML, CSS, and JavaScript.
-Created as a special surprise experience with animations, memories, music, countdown timer, and a heartfelt letter.
+Trang web chúc mừng sinh nhật bằng tiếng Việt, xưng “tớ – cậu”. Mở `index.html` trong trình duyệt để xem. Trang dùng HTML, CSS và JavaScript thuần, không cần cài đặt hay biên dịch.
 
-🔗 **Live Demo**
+## Mở quà
 
-* Vercel: https://your-vercel-link.vercel.app
-* GitHub Pages: https://your-username.github.io/repo-name/
+- Bấm **Có** để đi qua các câu hỏi mở đầu.
+- Chọn **Lời chúc** để xem 6 điều ước cho tuổi mới.
+- Chọn **Lá thư**, đợi chữ hiện hết rồi chạm vào thư để đọc lời nhắn bí mật.
+- Bấm 🎵 để phát hoặc tạm dừng nhạc.
 
----
+## Tùy chỉnh
 
-## ✨ Features
+Trong `index.html`, sửa `questions` để đổi câu hỏi, `textParts` để viết thư và `SECRET_MESSAGE` để đổi lời nhắn cuối. Các lời chúc nằm trong phần `memory-wrap`.
 
-* 💌 Pre-screen interactive question flow
-* 🌹 Floating rose petals animation
-* ✨ Sparkle background effects
-* 🎵 Music player with visualizer
-* 📸 Memory gallery with fullscreen preview
-* ⏳ Relationship countdown timer
-* ⌨️ Typewriter love letter animation
-* 🎉 Confetti celebrations
-* 💖 Secret final message reveal
-* 📱 Fully responsive (mobile, tablet, desktop)
+Để hiện thời gian quen nhau, điền ngày thật vào `ANNIVERSARY_DATE` theo dạng `YYYY-MM-DDT00:00:00`. Để trống nếu muốn ẩn bộ đếm.
 
----
+Đặt ảnh vào thư mục [images](images/) theo [bảng tên ảnh và lời chúc](images/HUONG-DAN.md). Giữ nhạc nền bên cạnh `index.html`.
 
-## 🛠 Tech Stack
+| Tệp | Nội dung |
+| --- | --- |
+| `background.jpg` | Ảnh nền |
+| `music.mp3` | Nhạc nền |
+| `profile.jpg` | Ảnh đại diện tùy chọn, mặc định là bánh sinh nhật |
+| `memory1.jpg` đến `memory6.jpg` | Ảnh tùy chọn cho từng lời chúc. Khi thiếu ảnh, trang hiện biểu tượng tương ứng. |
 
-* HTML5
-* CSS3 (Glassmorphism, animations, responsive design)
-* Vanilla JavaScript
-* Canvas-Confetti library
+Trang tải phông chữ từ Google Fonts và thư viện pháo giấy canvas-confetti từ jsDelivr khi có mạng.
 
----
+## Đưa trang lên mạng
 
-## 📂 Project Structure
+- Với Vercel, nhập kho mã nguồn và chọn **Deploy**.
+- Với GitHub Pages, vào **Settings → Pages**, chọn nhánh chứa trang và thư mục gốc rồi lưu.
 
-```
-/
-├── index.html
-├── background.jpg
-├── music.mp3
-├── profile_photo.jpeg
-├── memory1.jpeg ... memory12.jpeg
-└── README.md
-```
-
----
-
-## 🚀 Run Locally
-
-1. Download or clone the repository
-
-```
-git clone https://github.com/your-username/repo-name.git
-```
-
-2. Open the project folder
-
-3. Double-click `index.html`
-   (or open with Live Server in VS Code)
-
----
-
-## 🌍 Deployment
-
-### ▶ Deploy on Vercel
-
-1. Go to https://vercel.com
-2. Import your GitHub repository
-3. Click **Deploy**
-4. Done 🎉
-
-No build settings needed since it’s a static site.
-
----
-
-### ▶ Deploy on GitHub Pages
-
-1. Push code to GitHub
-2. Go to **Repository → Settings → Pages**
-3. Source: `main` branch / root folder
-4. Save and wait for link generation
-
----
-
-## ❤️ Inspiration
-
-This project was made as a personal birthday gift to create an emotional, interactive memory experience rather than just a static webpage.
-
----
-
-## 📜 License
-
-This project is for personal use and gifting purposes.
-Feel free to fork and customize for your own surprise projects.
-
----
-
-⭐ If you like this idea, give the repo a star!
+Xem điều khoản sử dụng mã nguồn trong [giấy phép](LICENSE).
+# sinhnhatchohoa
