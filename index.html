@@ -18,6 +18,30 @@
 
 <body>
 
+  <section id="birthday-gate" aria-labelledby="gate-title">
+    <div class="flowers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="invite">
+      <img class="gift" src="images/gift.svg" alt="">
+      <h1 id="gate-title">Đếm ngược đến 28/12</h1>
+      <div class="time-left" role="timer">
+        <div><strong>–</strong>Ngày</div>
+        <div><strong>–</strong>Giờ</div>
+        <div><strong>–</strong>Phút</div>
+        <div><strong>–</strong>Giây</div>
+      </div>
+      <div class="code-label" id="code-label">Hoặc nhập mật khẩu</div>
+      <div class="digits" role="group" aria-labelledby="code-label" aria-describedby="code-error">
+        <input type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="4" aria-label="Số thứ nhất">
+        <input type="password" inputmode="numeric" autocomplete="off" maxlength="1" aria-label="Số thứ hai">
+        <input type="password" inputmode="numeric" autocomplete="off" maxlength="1" aria-label="Số thứ ba">
+        <input type="password" inputmode="numeric" autocomplete="off" maxlength="1" aria-label="Số thứ tư">
+      </div>
+      <p id="code-error" role="alert"></p>
+      <p id="code-success" role="status"></p>
+    </div>
+  </section>
+
+  <div id="birthday-content" hidden>
   <!-- Màn hình mở quà -->
   <div id="prescreen">
     <div class="flowers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -40,7 +64,7 @@
   <div id="sparkles"></div>
 
   <!-- Nhạc nền -->
-  <audio id="bg-music" autoplay preload="auto" loop>
+  <audio id="bg-music" preload="none" loop>
     <source src="music.mp3" type="audio/mpeg">
   </audio>
 
@@ -160,6 +184,7 @@
     <button onclick="showPage('bouquet')">Bó hoa tặng cậu</button>
     <button onclick="showPage('letter')">Đọc thư nè</button>
   </nav>
+  </div>
 
   <script>
     // Điền ngày quen nhau theo dạng YYYY-MM-DDT00:00:00 hoặc để trống để ẩn bộ đếm.
@@ -300,7 +325,7 @@
       img.alt = photo.alt; img.src = src;
       img.style.cssText = "max-width:90%;max-height:80%;border:5px solid white;border-radius:10px;";
       lb.appendChild(img);
-      document.body.appendChild(lb);
+      content.appendChild(lb);
     }
 
     /* Lời nhắn bí mật */
@@ -326,7 +351,9 @@
       document.getElementById('song-toggle').textContent = paused ? '▶ Phát nhạc' : '⏸ Tạm dừng';
     }
 
+    const content = document.getElementById('birthday-content');
     function playMusic() {
+      if (content.hidden) return;
       songAudio.play().catch(syncMusicControls);
     }
 
@@ -348,7 +375,94 @@
     });
     songAudio.addEventListener('pause', syncMusicControls);
     syncMusicControls();
-    playMusic();
+
+    const gate = document.getElementById('birthday-gate');
+    const counters = gate.querySelectorAll('.time-left strong');
+    const digits = [...gate.querySelectorAll('input')];
+    const codeError = document.getElementById('code-error');
+    let unlockedByCode = false;
+
+    function updateGate() {
+      if (gate.classList.contains('unlocking')) return;
+      // Ngày sinh nhật tính theo giờ Việt Nam (UTC+7), bất kể múi giờ thiết bị.
+      const now = Date.now() + 7 * 3600000;
+      const year = new Date(now).getUTCFullYear();
+      const birthday = Date.UTC(year, 11, 28);
+      const isBirthday = now >= birthday && now < birthday + 86400000;
+      const open = isBirthday || unlockedByCode;
+      if (gate.hidden !== open) {
+        gate.hidden = open;
+        content.hidden = !open;
+        if (open) playMusic();
+        else songAudio.pause();
+      }
+      if (open) return;
+      const next = now < birthday ? birthday : Date.UTC(year + 1, 11, 28);
+      const seconds = Math.ceil((next - now) / 1000);
+      const values = [Math.floor(seconds / 86400), Math.floor(seconds / 3600) % 24,
+        Math.floor(seconds / 60) % 60, seconds % 60];
+      counters.forEach((counter, i) => {
+        counter.textContent = String(values[i]).padStart(2, '0');
+      });
+    }
+
+    function enterDigits(index, text) {
+      const numbers = text.replace(/\D/g, '').slice(0, 4);
+      if (numbers.length === 4) index = 0;
+      codeError.textContent = '';
+      for (const n of numbers) {
+        if (index === digits.length) break;
+        digits[index++].value = n;
+      }
+      const code = digits.map(field => field.value).join('');
+      if (code.length < 4) {
+        (digits[index] || digits.find(field => !field.value)).focus();
+        return;
+      }
+      if (code === '2812') {
+        digits.forEach(field => field.disabled = true);
+        gate.classList.add('unlocking');
+        document.getElementById('code-success').textContent = 'Đúng rồi! Cùng mở quà nha 💝';
+        content.inert = true;
+        content.hidden = false;
+        playMusic();
+        setTimeout(() => {
+          unlockedByCode = true;
+          gate.classList.remove('unlocking');
+          gate.hidden = true;
+          content.inert = false;
+          document.getElementById('btn-yes').focus({ preventScroll: true });
+        }, 2000);
+      } else {
+        digits.forEach(field => field.value = '');
+        codeError.textContent = 'Mật khẩu chưa đúng, cậu thử lại nha!';
+        digits[0].focus();
+      }
+    }
+
+    digits.forEach((field, i) => {
+      field.addEventListener('focus', () => field.select());
+      field.addEventListener('input', () => {
+        const text = field.value;
+        field.value = '';
+        enterDigits(i, text);
+      });
+      field.addEventListener('paste', event => {
+        event.preventDefault();
+        enterDigits(i, event.clipboardData.getData('text'));
+      });
+      field.addEventListener('keydown', event => {
+        if (event.key === 'Backspace' && !field.value && i > 0) {
+          event.preventDefault();
+          digits[i - 1].value = '';
+          digits[i - 1].focus();
+        }
+      });
+    });
+    updateGate();
+    setInterval(updateGate, 1000);
+    document.addEventListener('visibilitychange', updateGate);
+    window.addEventListener('pageshow', updateGate);
 
     /* Thời gian quen nhau */
     function updateCountdown() {

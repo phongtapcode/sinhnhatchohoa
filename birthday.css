@@ -371,3 +371,70 @@ body:has(#bouquet.active) :is(.sparkle,.petal) { z-index: 1 }
   * { animation: none !important; transition: none !important }
   .petal,.sparkle { display: none }
 }
+
+/* Đếm ngược trước khi mở quà */
+#birthday-gate:not([hidden]) {
+  position: fixed;
+  inset: 0;
+  z-index: 7;
+  display: flex;
+  padding: 32px 14px;
+  overflow: auto;
+  background: var(--gingham);
+}
+#birthday-gate .invite {
+  width: min(100%, 540px);
+  padding: clamp(28px, 4vh, 42px) clamp(22px, 6vw, 48px) 20px;
+}
+#birthday-gate .gift { width: min(64%, 27vh, 230px) }
+#gate-title { font-size: clamp(1.62rem, 7.5vw, 2.9rem); margin: 8px 0 22px }
+.time-left {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(5px, 2vw, 12px);
+}
+.time-left div {
+  padding: 10px 0;
+  background: #ffe6eb;
+  border-radius: 16px;
+  font-size: .86rem;
+  font-weight: 800;
+}
+.time-left strong {
+  display: block;
+  font: 900 clamp(1.36rem, 6vw, 2.35rem)/1.2 Nunito, sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: var(--dark-pink);
+}
+.code-label,.digits { display: flex; align-items: center; justify-content: center; gap: 10px }
+.code-label { margin: 24px 0 14px; font-weight: 800 }
+.code-label::before,.code-label::after { content: ''; height: 1px; background: #efbcc5; flex: 1 }
+.digits input {
+  width: min(19%, 55px);
+  height: clamp(48px, 8vh, 60px);
+  background: white;
+  border: 2px solid #efbbc3;
+  border-radius: 14px;
+  text-align: center;
+  font-size: 1.5rem;
+  color: var(--dark-pink);
+}
+.digits input:focus { outline: 3px solid #ffdce3; border-color: var(--dark-pink) }
+#code-error { min-height: 1.7rem; margin: 8px 0 0; font-size: .86rem; color: #ab2345 }
+
+#birthday-gate.unlocking { animation: open-gift .65s ease-in-out 1.35s forwards }
+@keyframes open-gift { to { opacity: 0 } }
+.unlocking .digits input {
+  opacity: 1;
+  background: #e8f7eb;
+  border-color: #82c59d;
+  color: #256844;
+  -webkit-text-fill-color: #256844;
+}
+.unlocking #code-error { display: none }
+#code-success {
+  color: #256844;
+  font-weight: 800;
+  font-size: clamp(.95rem, 4vw, 1.15rem);
+}
+#code-success:not(:empty) { margin: 12px 0 8px }
